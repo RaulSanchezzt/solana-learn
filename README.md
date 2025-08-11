@@ -86,38 +86,70 @@ Once you have requested some SOL, check your current balance:
 5 SOL
 ```
 
-## Task Rewards Project
+## Wallet Demo
 
-First, initialize a new project with anchor:
-
-```zsh
-❯ anchor init task_rewards
-yarn install v1.22.22
-info No lockfile found.
-[1/4] 🔍  Resolving packages...
-warning mocha > glob@7.2.0: Glob versions prior to v9 are no longer supported
-warning mocha > glob > inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-[2/4] 🚚  Fetching packages...
-[3/4] 🔗  Linking dependencies...
-[4/4] 🔨  Building fresh packages...
-success Saved lockfile.
-✨  Done in 9.23s.
-Failed to install node modules
-Initialized empty Git repository in /Users/raul/Code/solana-learn/task_rewards/.git/
-task_rewards initialized
-```
-
-Edit `programs/task_rewards/src/lib.rs` and try to build it:
+Install and run Next.js:
 
 ```zsh
-❯ anchor build
+❯ npx create-next-app solana-wallet-demo
+Need to install the following packages:
+create-next-app@15.4.6
+Ok to proceed? (y) y
+
+✔ Would you like to use TypeScript? … No / Yes
+✔ Would you like to use ESLint? … No / Yes
+✔ Would you like to use Tailwind CSS? … No / Yes
+✔ Would you like your code inside a `src/` directory? … No / Yes
+✔ Would you like to use App Router? (recommended) … No / Yes
+✔ Would you like to use Turbopack for `next dev`? … No / Yes
+✔ Would you like to customize the import alias (`@/*` by default)? … No / Yes
+Creating a new Next.js app in /Users/raul/Code/solana-learn/solana-wallet-demo.
+
+Using npm.
+
+Initializing project with template: default-tw
+
+
+Installing dependencies:
+- react
+- react-dom
+- next
+
+Installing devDependencies:
+- @tailwindcss/postcss
+- tailwindcss
+
+
+added 100 packages, and audited 101 packages in 9s
+
+40 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Success! Created solana-wallet-demo at /Users/raul/Code/solana-learn/solana-wallet-demo
+
+npm notice
+npm notice New minor version of npm available! 11.4.2 -> 11.5.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.5.2
+npm notice To update run: npm install -g npm@11.5.2
+npm notice
 ```
 
-Once it's built, let's get our new Program ID and replace it on the main file _lib.rs_:
+Enter the new project directory:
 
 ```zsh
-❯ solana address -k target/deploy/task_rewards-keypair.json
-gRKKy6KeUf7Z9LLveAokDPbg2ttPQCoPHazXx77jLt7
+❯ cd solana-wallet-demo
 ```
 
-Compile the project again.
+Install solana dependencies inside the project:
+
+```zsh
+❯ npm install @solana/web3.js @solana/wallet-adapter-base @solana/wallet-adapter-react @solana/wallet-adapter-react-ui @solana/wallet-adapter-wallets
+⠋
+```
+
+Install Tailwind CSS:
+
+```zsh
+❯ npm install -D tailwindcss postcss autoprefixer
+```
